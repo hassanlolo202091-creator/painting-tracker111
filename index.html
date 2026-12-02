@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>متابعة دهانات اللحامات</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="exceljs.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>متابعة دهانات اللحامات</h1>
+
+        <div class="field">
+            <label for="excelFile">تحميل قاعدة البيانات من ملف Excel (.xlsx / .xls):</label>
+            <input type="file" id="excelFile" accept=".xlsx,.xls" />
+            <small id="dbStatus" class="hint">لم يتم تحميل ملف Excel بعد (يتم استخدام البيانات الحالية إن وجدت)</small>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="field">
+            <label for="weldType">نوع اللحام (Field / Shop):</label>
+            <select id="weldType">
+                <option value="">-- اختر --</option>
+                <option value="Field">Field</option>
+                <option value="Shop">Shop</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="loopSearch">بحث أو اختيار LOOP NO (آخر 4 أرقام):</label>
+            <input type="text" id="loopSearch" list="loopList" placeholder="اكتب آخر 4 أرقام مثل 1148..." />
+            <datalist id="loopList"></datalist>
+        </div>
+
+        <div class="field">
+            <label for="skNo">SK NO:</label>
+            <select id="skNo" disabled>
+                <option value="">-- اختر SK --</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="jointNo">Joint No:</label>
+            <select id="jointNo" disabled>
+                <option value="">-- اختر Joint --</option>
+            </select>
+        </div>
+
+        <div id="stagesBox" class="stages-box hidden">
+            <h2>مراحل الدهان: <span id="selectedJointTitle"></span></h2>
+            <div id="statusBadge" class="badge"></div>
+
+            <div class="stages-grid">
+                <button class="stage-btn" data-stage="1st">
+                    <span>المرحلة 1st</span>
+                    <small id="time-1st">لم يتم</small>
+                </button>
+
+                <button class="stage-btn" data-stage="2nd">
+                    <span>المرحلة 2nd</span>
+                    <small id="time-2nd">لم يتم</small>
+                </button>
+
+                <button class="stage-btn" data-stage="3rd">
+                    <span>المرحلة 3rd</span>
+                    <small id="time-3rd">لم يتم</small>
+                </button>
+
+                <button class="stage-btn" data-stage="4th">
+                    <span>المرحلة 4th (Final)</span>
+                    <small id="time-4th">لم يتم</small>
+                </button>
+            </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="export-box">
+            <h2>تصدير تقرير Painting Spools Sheet</h2>
+
+            <div class="field">
+                <label for="exportScope">نطاق التصدير:</label>
+                <select id="exportScope">
+                    <option value="today">أعمال اليوم فقط</option>
+                    <option value="range">فترة محددة (من تاريخ إلى تاريخ)</option>
+                    <option value="all">كل الأعمال المسجلة</option>
+                </select>
+            </div>
+
+            <div id="dateRangeBox" class="date-range-grid hidden">
+                <div class="field">
+                    <label for="fromDate">من تاريخ:</label>
+                    <input type="date" id="fromDate" />
+                </div>
+                <div class="field">
+                    <label for="toDate">إلى تاريخ:</label>
+                    <input type="date" id="toDate" />
+                </div>
+            </div>
+
+            <div class="meta-grid">
+                <div class="field">
+                    <label for="rfiInput">RFI NO (اختياري):</label>
+                    <input type="text" id="rfiInput" placeholder="مثال: RFI-001" />
+                </div>
+                <div class="field">
+                    <label for="reportNoInput">Report No (اختياري):</label>
+                    <input type="text" id="reportNoInput" placeholder="مثال: RPT-001" />
+                </div>
+                <div class="field">
+                    <label for="painterInput">Painter No (اختياري):</label>
+                    <input type="text" id="painterInput" placeholder="مثال: P-01" />
+                </div>
+                <div class="field">
+                    <label for="cleanlinessInput">Cleanliness (اختياري):</label>
+                    <input type="text" id="cleanlinessInput" placeholder="مثال: Sa 2.5" />
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="exportExcelBtn" class="export-btn">تصدير ملف Excel منسق (.xlsx)</button>
+                <small id="exportStatus" class="hint"></small>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+            if ("serviceWorker" in navigator) {
+              window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js").catch((err) => {
+                  console.warn("ServiceWorker registration failed:", err);
+                });
+              });
+            }
+    </script>
+</body>
+</html>

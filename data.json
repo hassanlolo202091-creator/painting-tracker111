@@ -1,0 +1,41 @@
+[
+  {
+    "id": "F-LP101-SK01-J01",
+    "weldType": "Field",
+    "loopNo": "LP-101",
+    "skNo": "SK-01",
+    "jointNo": "J-01",
+    "stages": {
+      "1st": null,
+      "2nd": null,
+      "3rd": null,
+      "4th": null
+    }
+  },
+  {
+    "id": "F-LP101-SK01-J02",
+    "weldType": "Field",
+    "loopNo": "LP-101",
+    "skNo": "SK-01",
+    "jointNo": "J-02",
+    "stages": {
+      "1st": null,
+      "2nd": null,
+      "3rd": null,
+      "4th": null
+    }
+  },
+  {
+    "id": "S-LP102-SK05-J01",
+    "weldType": "Shop",
+    "loopNo": "LP-102",
+    "skNo": "SK-05",
+    "jointNo": "J-01",
+    "stages": {
+      "1st": null,
+      "2nd": null,
+      "3rd": null,
+      "4th": null
+    }
+  }
+]
